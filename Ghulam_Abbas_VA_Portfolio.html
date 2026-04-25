@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghulam Abbas — Medical Virtual Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --blue: #1B4FD8;
+    --light-blue: #4A90E2;
+    --teal: #00B4A6;
+    --gold: #F0A500;
+    --white: #FFFFFF;
+    --off-white: #F4F7FF;
+    --gray: #8A94A6;
+    --light-gray: #E8EDF5;
+    --card-bg: #111E35;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 40px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(27,79,216,0.25) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,180,166,0.15) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite 2s;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  .hero-content {
+    text-align: center;
+    z-index: 1;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(0,180,166,0.15);
+    border: 1px solid rgba(0,180,166,0.4);
+    color: var(--teal);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #A8C4FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--gray);
+    font-weight: 300;
+    margin-bottom: 16px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-tagline {
+    font-size: 15px;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 48px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(27,79,216,0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(27,79,216,0.6);
+    background: #2B5FE8;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1.5px solid rgba(255,255,255,0.25);
+  }
+
+  .btn-outline:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-3px);
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    padding: 60px 40px;
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stat {
+    text-align: center;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--gray);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    font-size: 17px;
+    color: var(--gray);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 60px;
+  }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 36px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(27,79,216,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ── EHR PLATFORMS ── */
+  .ehr-section {
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 80px 40px;
+  }
+
+  .ehr-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .ehr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 50px;
+  }
+
+  .ehr-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .ehr-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-4px);
+    background: rgba(0,180,166,0.08);
+  }
+
+  .ehr-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 6px;
+  }
+
+  .ehr-type {
+    font-size: 11px;
+    color: var(--teal);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .exp-card:hover {
+    border-color: rgba(27,79,216,0.3);
+    transform: translateX(6px);
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--blue), var(--teal));
+    border-radius: 4px 0 0 4px;
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .exp-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .exp-company {
+    font-size: 14px;
+    color: var(--light-blue);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .exp-date {
+    background: rgba(27,79,216,0.15);
+    border: 1px solid rgba(27,79,216,0.3);
+    color: var(--light-blue);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .exp-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .exp-list li {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+    padding: 6px 0 6px 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .exp-list li:last-child { border-bottom: none; }
+
+  .exp-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  /* ── WHY ME ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .why-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s;
+  }
+
+  .why-card:hover {
+    border-color: rgba(240,165,0,0.4);
+    background: rgba(240,165,0,0.05);
+  }
+
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: rgba(240,165,0,0.3);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .why-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .why-desc {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(27,79,216,0.2) 0%, rgba(0,180,166,0.1) 100%);
+    border: 1px solid rgba(27,79,216,0.3);
+    border-radius: 32px;
+    padding: 80px 60px;
+    text-align: center;
+    margin: 60px 40px;
+    max-width: 1020px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(27,79,216,0.2) 0%, transparent 70%);
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: white;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-desc {
+    font-size: 17px;
+    color: var(--gray);
+    margin-bottom: 40px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-item {
+    text-align: center;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .contact-value {
+    font-size: 15px;
+    color: white;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: var(--gray);
+    font-size: 13px;
+  }
+
+  .highlight { color: var(--teal); }
+
+  /* ── HIPAA BADGE ── */
+  .hipaa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,180,166,0.1);
+    border: 1px solid rgba(0,180,166,0.3);
+    color: var(--teal);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+
+  .divider-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .stats { gap: 30px; }
+    .cta-section { padding: 50px 30px; margin: 40px 20px; }
+    .section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">🏥 Available for US Healthcare Practices</div>
+    <h1>Ghulam Abbas</h1>
+    <p class="hero-sub">Medical Virtual Assistant with 1 Year of Hands-On Experience Supporting US Healthcare Practices Remotely</p>
+    <p class="hero-tagline">✅ HIPAA Compliant &nbsp;|&nbsp; 6 EHR Platforms &nbsp;|&nbsp; US Business Hours &nbsp;|&nbsp; 100% Remote</p>
+    <div class="hero-cta">
+      <a href="mailto:abbas30778@gmail.com" class="btn-primary">Hire Me Now</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-number">1+</div>
+    <div class="stat-label">Year of VA Experience</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">6</div>
+    <div class="stat-label">EHR Platforms Mastered</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Documentation Accuracy</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">US</div>
+    <div class="stat-label">Business Hours Available</div>
+  </div>
+</div>
+
+<div class="divider-line"></div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-title">Services I Offer</h2>
+  <p class="section-desc">I handle the admin — so your providers can focus entirely on patient care. Here is everything I can take off your plate.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">📅</span>
+      <div class="service-title">Appointment Scheduling</div>
+      <div class="service-desc">Managing provider calendars, booking appointments, handling reschedules, and sending patient reminders to reduce no-shows.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔍</span>
+      <div class="service-title">Insurance Verification & VOB</div>
+      <div class="service-desc">Verifying patient insurance eligibility, copay, deductible, and out-of-pocket maximums before every appointment to prevent claim denials.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📋</span>
+      <div class="service-title">Prior Authorization</div>
+      <div class="service-desc">Submitting prior auth requests, following up with insurance companies daily, tracking approvals, and notifying providers and patients.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📞</span>
+      <div class="service-title">Patient Communication</div>
+      <div class="service-desc">Handling inbound and outbound patient calls professionally — answering queries, confirming appointments, and providing accurate information.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💻</span>
+      <div class="service-title">EHR Management</div>
+      <div class="service-desc">Managing patient records, updating charts, and handling all EHR workflows across 6 platforms — Tebra, AthenaOne, SimplePractice, Headway, Alma, and Zocdoc.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📁</span>
+      <div class="service-title">HIPAA Documentation</div>
+      <div class="service-desc">Maintaining accurate, secure, and audit-ready patient documentation with 100% HIPAA compliance at all times.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📠</span>
+      <div class="service-title">Fax & Email Handling</div>
+      <div class="service-desc">Processing medical faxes, managing provider emails, handling referrals, and ensuring timely responses to all administrative communications.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧾</span>
+      <div class="service-title">Medical Billing Support</div>
+      <div class="service-desc">Supporting billing workflows, verifying patient information for claims, and coordinating with billing teams to ensure accurate and timely submissions.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤝</span>
+      <div class="service-title">Provider-Patient Bridge</div>
+      <div class="service-desc">Acting as the reliable link between providers and patients — resolving issues quickly and keeping communication clear, professional, and efficient.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- EHR PLATFORMS -->
+<div class="ehr-section">
+  <div class="ehr-inner">
+    <div class="section-label">Platforms</div>
+    <h2 class="section-title">EHR Systems I Work With Daily</h2>
+    <p class="section-desc">I don't just know these platforms — I use them every single day for US healthcare practices.</p>
+    <div class="ehr-grid">
+      <div class="ehr-card">
+        <div class="ehr-name">Tebra</div>
+        <div class="ehr-type">Billing + EHR</div>
+      </div>
+      <div class="ehr-card">
+        <div class="ehr-name">SimplePractice</div>
+        <div class="ehr-type">Mental Health</div>
+      </div>
+      <div class="ehr-card">
+        <div class="ehr-name">AthenaOne</div>
+        <div class="ehr-type">Enterprise EHR</div>
+      </div>
+      <div class="ehr-card">
+        <div class="ehr-name">Headway</div>
+        <div class="ehr-type">Insurance Therapy</div>
+      </div>
+      <div class="ehr-card">
+        <div class="ehr-name">Alma</div>
+        <div class="ehr-type">Private Pay</div>
+      </div>
+      <div class="ehr-card">
+        <div class="ehr-name">Zocdoc</div>
+        <div class="ehr-type">Online Booking</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider-line"></div>
+
+<!-- EXPERIENCE -->
+<section class="section">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">My Work History</h2>
+  <p class="section-desc">1 year of real, hands-on remote experience supporting US healthcare practices — not theoretical knowledge.</p>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">Medical Virtual Assistant</div>
+        <div class="exp-company">Freelance | Self-Employed — Remote</div>
+      </div>
+      <div class="exp-date">2025 – Present · 1 Year</div>
+    </div>
+    <ul class="exp-list">
+      <li>Managing end-to-end patient workflows for multiple US psychiatry practices across 6 EHR platforms simultaneously</li>
+      <li>Performing insurance verification and VOB — eligibility, copay, deductible, and prior authorization checks daily</li>
+      <li>Handling inbound and outbound patient calls professionally with empathy and HIPAA compliance</li>
+      <li>Maintaining 100% documentation accuracy across all patient records and case files</li>
+      <li>Processing medical faxes, emails, and provider communications for multiple providers</li>
+      <li>Reducing no-show rates through proactive patient outreach and appointment confirmation programs</li>
+      <li>Acting as a trusted bridge between US healthcare providers and their patients every single day</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">Customer Relations Officer — Banking Operations</div>
+        <div class="exp-company">Abacus Consulting — JazzCash & Banking Project</div>
+      </div>
+      <div class="exp-date">2025</div>
+    </div>
+    <ul class="exp-list">
+      <li>Managed high-volume customer service and complaint resolution using ServiceNow and GPS platforms</li>
+      <li>Handled banking escalations and transaction verifications with 100% documentation accuracy</li>
+      <li>Developed strong client communication, problem-solving, and multi-platform workflow management skills</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- WHY ME -->
+<section class="section">
+  <div class="section-label">Why Choose Me</div>
+  <h2 class="section-title">What Makes Me Different</h2>
+  <p class="section-desc">There are many VAs out there. Here is why US healthcare practices choose to work with me.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">Real Experience — Not Theory</div>
+      <div class="why-desc">1 full year of hands-on remote VA experience with real US psychiatry practices. I have done this — not just studied it.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">6 EHR Platforms</div>
+      <div class="why-desc">Most VAs know 1 or 2 platforms. I work across 6 every day — meaning I can adapt to your practice immediately.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">HIPAA Compliant Always</div>
+      <div class="why-desc">Patient privacy is non-negotiable. I handle all data securely and maintain full HIPAA compliance at all times.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">IT Background</div>
+      <div class="why-desc">BS in Information Technology means I adapt to new systems fast, troubleshoot tech issues independently, and never slow your practice down.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <div class="why-title">US Business Hours</div>
+      <div class="why-desc">Available during EST and PST business hours — flexible and reliable. Your practice will never miss a call or task because of time zone issues.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <div class="why-title">Free 3-Day Trial</div>
+      <div class="why-desc">Not sure? Try me free for 3 days with zero commitment. See the quality of my work before paying a single dollar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="hipaa-badge">🔒 HIPAA Trained & Compliant</div>
+  <h2 class="cta-title">Ready to Free Up Your Providers?</h2>
+  <p class="cta-desc">Let me handle the admin — scheduling, insurance verification, prior auth, patient calls, and EHR management — so your team can focus on what matters most.</p>
+  <div class="hero-cta" style="position:relative;z-index:1">
+    <a href="mailto:abbas30778@gmail.com" class="btn-primary">📩 Email Me Now</a>
+    <a href="https://linkedin.com/in/ghulam-abbas" class="btn-outline">LinkedIn Profile</a>
+  </div>
+  <div class="contact-info">
+    <div class="contact-item">
+      <div class="contact-label">Email</div>
+      <div class="contact-value">abbas30778@gmail.com</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Phone / WhatsApp</div>
+      <div class="contact-value">+92 344 4200787</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Availability</div>
+      <div class="contact-value">EST & PST Business Hours</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Trial</div>
+      <div class="contact-value">Free 3-Day Trial Available</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span class="highlight">Ghulam Abbas</span> — Medical Virtual Assistant &nbsp;|&nbsp; HIPAA Compliant &nbsp;|&nbsp; Rawalpindi, Pakistan &nbsp;|&nbsp; Serving US Healthcare Practices Remotely</p>
+</footer>
+
+</body>
+</html>
